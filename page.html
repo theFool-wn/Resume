@@ -24,10 +24,11 @@
                 font: 16px system-ui, sans-serif;
             }
 
-            [data-gate-pdf]:not(.pdf-ready) {
+            [data-gate-pdf]:not(.pdf-ready, .pdf-native) {
                 display: grid;
                 place-items: center;
                 height: 100%;
+                text-align: center;
             }
 
             [data-gate-pdf] > iframe {
@@ -37,12 +38,46 @@
                 border: 0;
             }
 
+            [data-gate-pdf].pdf-native > iframe {
+                flex: 1;
+                min-height: 0;
+            }
+
+            [data-gate-pdf].pdf-native,
             [data-gate-pdf].pdf-ready {
                 position: relative;
                 display: flex;
                 flex-direction: column;
                 height: 100vh;
                 height: 100dvh;
+            }
+
+            .pdf-native-actions {
+                display: flex;
+                gap: 1rem;
+                justify-content: flex-end;
+                align-items: center;
+                padding: 5px 12px;
+                border-top: 1px solid #c8cbd0;
+                background: #f7f7f7;
+                font-size: 13px;
+            }
+
+            .pdf-native-actions button,
+            [data-gate-pdf]:not(.pdf-ready) a[download] {
+                padding: 0;
+                border: 0;
+                color: #315d7e;
+                background: none;
+                font: inherit;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+            .pdf-native-actions button:hover,
+            .pdf-native-actions a:hover,
+            [data-gate-pdf]:not(.pdf-ready) a[download]:hover {
+                text-decoration: underline;
             }
 
             .pdf-toolbar {
@@ -213,6 +248,16 @@
                 height: auto;
                 background: #fff;
                 box-shadow: 0 1px 4px #172c4126;
+            }
+
+            .pdf-surface {
+                position: relative;
+            }
+
+            .pdf-document .pdf-detail {
+                position: absolute;
+                pointer-events: none;
+                box-shadow: none;
             }
 
             .pdf-document p {
